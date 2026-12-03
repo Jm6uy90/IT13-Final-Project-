@@ -10,16 +10,11 @@ using System.Windows.Forms;
 
 namespace Student_Assessment_System_with_Item_Analysis
 {
-    public partial class FrmAdmin : Form
+    public partial class Overview : UserControl
     {
-        public FrmAdmin()
+        public Overview()
         {
             InitializeComponent();
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
         }
     }
 }
