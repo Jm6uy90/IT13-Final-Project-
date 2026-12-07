@@ -58,6 +58,12 @@
     <Compile Include="AdminLogin.Designer.cs">
       <DependentUpon>AdminLogin.cs</DependentUpon>
     </Compile>
+    <Compile Include="Adminusercontrol.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Adminusercontrol.Designer.cs">
+      <DependentUpon>Adminusercontrol.cs</DependentUpon>
+    </Compile>
     <Compile Include="Overview.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -71,6 +77,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="AdminLogin.resx">
       <DependentUpon>AdminLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Adminusercontrol.resx">
+      <DependentUpon>Adminusercontrol.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Overview.resx">
       <DependentUpon>Overview.cs</DependentUpon>
