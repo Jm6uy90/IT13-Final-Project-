@@ -1,0 +1,8 @@
+C:\Users\User\OneDrive\ドキュメント\Desktop\StudentAssessmentSystem (2)\StudentAssessmentSystem\bin\Debug\StudentAssessmentSystem.exe
+C:\Users\User\OneDrive\ドキュメント\Desktop\StudentAssessmentSystem (2)\StudentAssessmentSystem\bin\Debug\StudentAssessmentSystem.pdb
+C:\Users\User\OneDrive\ドキュメント\Desktop\StudentAssessmentSystem (2)\StudentAssessmentSystem\obj\Debug\StudentAssessmentSystem.csproj.AssemblyReference.cache
+C:\Users\User\OneDrive\ドキュメント\Desktop\StudentAssessmentSystem (2)\StudentAssessmentSystem\obj\Debug\StudentAssessmentSystem.LoginForm.resources
+C:\Users\User\OneDrive\ドキュメント\Desktop\StudentAssessmentSystem (2)\StudentAssessmentSystem\obj\Debug\StudentAssessmentSystem.csproj.GenerateResource.cache
+C:\Users\User\OneDrive\ドキュメント\Desktop\StudentAssessmentSystem (2)\StudentAssessmentSystem\obj\Debug\StudentAssessmentSystem.csproj.CoreCompileInputs.cache
+C:\Users\User\OneDrive\ドキュメント\Desktop\StudentAssessmentSystem (2)\StudentAssessmentSystem\obj\Debug\StudentAssessmentSystem.exe
+C:\Users\User\OneDrive\ドキュメント\Desktop\StudentAssessmentSystem (2)\StudentAssessmentSystem\obj\Debug\StudentAssessmentSystem.pdb
