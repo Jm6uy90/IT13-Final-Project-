@@ -1,0 +1,11 @@
+Id,Topic,Difficulty,Cognitive,Text,Points
+Q001,Arrays,Easy,Remember,What is the index of the first element in an array?,1
+Q002,Sorting,Average,Apply,Which sorting algorithm repeatedly swaps adjacent items?,2
+Q003,Searching,Average,Understand,Binary search needs the data to be what?,2
+Q004,Recursion,Difficult,Analyze,What happens when a recursive method has no base case?,3
+Q005,Linked Lists,Average,Apply,Which operation is fastest at the head of a linked list?,2
+Q006,Stacks,Easy,Remember,Which principle does a stack follow?,1
+Q007,Queues,Easy,Remember,Which principle does a queue follow?,1
+Q008,Big O,Difficult,Evaluate,Which complexity grows fastest as input size grows?,3
+Q009,Trees,Average,Understand,How many children can a binary tree node have at most?,2
+Q010,Hashing,Difficult,Analyze,What is it called when two keys map to the same hash index?,3

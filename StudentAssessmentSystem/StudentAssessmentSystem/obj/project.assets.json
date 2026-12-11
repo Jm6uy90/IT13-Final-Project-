@@ -15,11 +15,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\User\\OneDrive\\ドキュメント\\Desktop\\StudentAssessmentSystem\\StudentAssessmentSystem\\StudentAssessmentSystem.csproj",
+      "projectUniqueName": "D:\\StudentAssessmentSystem\\StudentAssessmentSystem\\StudentAssessmentSystem.csproj",
       "projectName": "StudentAssessmentSystem",
-      "projectPath": "C:\\Users\\User\\OneDrive\\ドキュメント\\Desktop\\StudentAssessmentSystem\\StudentAssessmentSystem\\StudentAssessmentSystem.csproj",
+      "projectPath": "D:\\StudentAssessmentSystem\\StudentAssessmentSystem\\StudentAssessmentSystem.csproj",
       "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\User\\OneDrive\\ドキュメント\\Desktop\\StudentAssessmentSystem\\StudentAssessmentSystem\\obj\\",
+      "outputPath": "D:\\StudentAssessmentSystem\\StudentAssessmentSystem\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -11,9 +11,18 @@ namespace StudentAssessmentSystem
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            LoginForm login = new LoginForm();
-            if (login.ShowDialog() == DialogResult.OK)
-                Application.Run(new MainForm(login.Role, login.UserName));
+            // Show the login, open the main window, and come back to login after logout.
+            while (true)
+            {
+                using (var login = new LoginForm())
+                {
+                    if (login.ShowDialog() != DialogResult.OK) break;
+
+                    var main = new MainForm(login.Role, login.UserName);
+                    Application.Run(main);
+                    if (!main.LoggedOut) break;
+                }
+            }
         }
     }
 }
