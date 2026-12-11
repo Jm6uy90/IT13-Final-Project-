@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace Student_Assessment_System_with_Item_Analysis
 {
-    public partial class Admindashboard : Form
+    public partial class MainPanel              : Form
     {
         public Admindashboard()
         {
