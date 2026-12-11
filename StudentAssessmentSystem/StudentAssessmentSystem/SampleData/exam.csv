@@ -1,0 +1,6 @@
+Question,A,B,C,D,Answer
+What is the index of the first element in an array?,0,1,-1,2,A
+Which principle does a stack follow?,FIFO,LIFO,Random,Sorted,B
+Which principle does a queue follow?,LIFO,Priority,FIFO,Random,C
+Binary search needs the data to be...,Unsorted,Sorted,Duplicated,Encrypted,B
+Which complexity grows fastest?,O(1),O(log n),O(n),O(n^2),D

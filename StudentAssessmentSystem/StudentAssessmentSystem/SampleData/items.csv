@@ -1,0 +1,11 @@
+Item,Question,Correct,Total
+1,Index of the first array element,18,20
+2,Stack principle,16,20
+3,Queue principle,14,20
+4,Binary search requirement,12,20
+5,Adjacent swap sorting,9,20
+6,Head of a linked list,7,20
+7,Recursion without a base case,4,20
+8,Fastest growing complexity,3,20
+9,Children of a binary tree node,15,20
+10,Hash collision,11,20
