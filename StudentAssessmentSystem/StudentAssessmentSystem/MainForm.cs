@@ -118,6 +118,24 @@ namespace StudentAssessmentSystem
             activeBtn.BackColor = Ui.Primary;
         }
 
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            // 
+            // MainForm
+            // 
+            this.ClientSize = new System.Drawing.Size(278, 313);
+            this.Name = "MainForm";
+            this.Load += new System.EventHandler(this.MainForm_Load);
+            this.ResumeLayout(false);
+
+        }
+
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
         private void Show(UserControl view)
         {
             while (content.Controls.Count > 0)

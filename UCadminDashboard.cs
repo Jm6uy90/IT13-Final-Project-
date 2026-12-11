@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace Student_Assessment_System_with_Item_Analysis
 {
-    public partial class Adminusercontrol : UserControl
+    public partial class UCadminDashboard : UserControl
     {
-        public Adminusercontrol()
+        public UCadminDashboard()
         {
             InitializeComponent();
         }

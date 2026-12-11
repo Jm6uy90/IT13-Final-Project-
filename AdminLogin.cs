@@ -29,9 +29,14 @@ namespace Student_Assessment_System_with_Item_Analysis
 
         private void LoginBtn_Click(object sender, EventArgs e)
         {
-            Admindashboard form = new Admindashboard();
+            FrmAdmindashboard form = new FrmAdmindashboard();
             form.Show();
             this.Hide();
+        }
+
+        private void FrmAdmin_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\User\\OneDrive\\ドキュメント\\Desktop\\StudentAssessmentSystem\\StudentAssessmentSystem\\StudentAssessmentSystem.csproj": {}
+    "C:\\Users\\USER\\OneDrive\\Documents\\GitHub\\IT13-Final-Project-\\StudentAssessmentSystem\\StudentAssessmentSystem\\StudentAssessmentSystem.csproj": {}
   },
   "projects": {
-    "C:\\Users\\User\\OneDrive\\ドキュメント\\Desktop\\StudentAssessmentSystem\\StudentAssessmentSystem\\StudentAssessmentSystem.csproj": {
+    "C:\\Users\\USER\\OneDrive\\Documents\\GitHub\\IT13-Final-Project-\\StudentAssessmentSystem\\StudentAssessmentSystem\\StudentAssessmentSystem.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\OneDrive\\ドキュメント\\Desktop\\StudentAssessmentSystem\\StudentAssessmentSystem\\StudentAssessmentSystem.csproj",
+        "projectUniqueName": "C:\\Users\\USER\\OneDrive\\Documents\\GitHub\\IT13-Final-Project-\\StudentAssessmentSystem\\StudentAssessmentSystem\\StudentAssessmentSystem.csproj",
         "projectName": "StudentAssessmentSystem",
-        "projectPath": "C:\\Users\\User\\OneDrive\\ドキュメント\\Desktop\\StudentAssessmentSystem\\StudentAssessmentSystem\\StudentAssessmentSystem.csproj",
-        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\OneDrive\\ドキュメント\\Desktop\\StudentAssessmentSystem\\StudentAssessmentSystem\\obj\\",
+        "projectPath": "C:\\Users\\USER\\OneDrive\\Documents\\GitHub\\IT13-Final-Project-\\StudentAssessmentSystem\\StudentAssessmentSystem\\StudentAssessmentSystem.csproj",
+        "packagesPath": "C:\\Users\\USER\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\USER\\OneDrive\\Documents\\GitHub\\IT13-Final-Project-\\StudentAssessmentSystem\\StudentAssessmentSystem\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\USER\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],

@@ -10,3 +10,17 @@ C:\Users\User\OneDrive\ドキュメント\Desktop\StudentAssessmentSystem\Studen
 C:\Users\User\OneDrive\ドキュメント\Desktop\StudentAssessmentSystem\StudentAssessmentSystem\obj\Debug\net48\StudentAssessmentSystem.pdb
 C:\Users\User\OneDrive\ドキュメント\Desktop\StudentAssessmentSystem\StudentAssessmentSystem\obj\Debug\net48\StudentAssessmentSystem.LoginForm.resources
 C:\Users\User\OneDrive\ドキュメント\Desktop\StudentAssessmentSystem\StudentAssessmentSystem\obj\Debug\net48\StudentAssessmentSystem.csproj.GenerateResource.cache
+C:\Users\USER\OneDrive\Documents\GitHub\IT13-Final-Project-\StudentAssessmentSystem\StudentAssessmentSystem\bin\Debug\net48\StudentAssessmentSystem.exe.config
+C:\Users\USER\OneDrive\Documents\GitHub\IT13-Final-Project-\StudentAssessmentSystem\StudentAssessmentSystem\bin\Debug\net48\StudentAssessmentSystem.exe
+C:\Users\USER\OneDrive\Documents\GitHub\IT13-Final-Project-\StudentAssessmentSystem\StudentAssessmentSystem\bin\Debug\net48\StudentAssessmentSystem.pdb
+C:\Users\USER\OneDrive\Documents\GitHub\IT13-Final-Project-\StudentAssessmentSystem\StudentAssessmentSystem\obj\Debug\net48\StudentAssessmentSystem.csproj.AssemblyReference.cache
+C:\Users\USER\OneDrive\Documents\GitHub\IT13-Final-Project-\StudentAssessmentSystem\StudentAssessmentSystem\obj\Debug\net48\StudentAssessmentSystem.LoginForm.resources
+C:\Users\USER\OneDrive\Documents\GitHub\IT13-Final-Project-\StudentAssessmentSystem\StudentAssessmentSystem\obj\Debug\net48\StudentAssessmentSystem.MainForm.resources
+C:\Users\USER\OneDrive\Documents\GitHub\IT13-Final-Project-\StudentAssessmentSystem\StudentAssessmentSystem\obj\Debug\net48\StudentAssessmentSystem.csproj.GenerateResource.cache
+C:\Users\USER\OneDrive\Documents\GitHub\IT13-Final-Project-\StudentAssessmentSystem\StudentAssessmentSystem\obj\Debug\net48\StudentAssessmentSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\USER\OneDrive\Documents\GitHub\IT13-Final-Project-\StudentAssessmentSystem\StudentAssessmentSystem\obj\Debug\net48\StudentAssessmentSystem.AssemblyInfoInputs.cache
+C:\Users\USER\OneDrive\Documents\GitHub\IT13-Final-Project-\StudentAssessmentSystem\StudentAssessmentSystem\obj\Debug\net48\StudentAssessmentSystem.AssemblyInfo.cs
+C:\Users\USER\OneDrive\Documents\GitHub\IT13-Final-Project-\StudentAssessmentSystem\StudentAssessmentSystem\obj\Debug\net48\StudentAssessmentSystem.csproj.CoreCompileInputs.cache
+C:\Users\USER\OneDrive\Documents\GitHub\IT13-Final-Project-\StudentAssessmentSystem\StudentAssessmentSystem\obj\Debug\net48\StudentAssessmentSystem.sourcelink.json
+C:\Users\USER\OneDrive\Documents\GitHub\IT13-Final-Project-\StudentAssessmentSystem\StudentAssessmentSystem\obj\Debug\net48\StudentAssessmentSystem.exe
+C:\Users\USER\OneDrive\Documents\GitHub\IT13-Final-Project-\StudentAssessmentSystem\StudentAssessmentSystem\obj\Debug\net48\StudentAssessmentSystem.pdb

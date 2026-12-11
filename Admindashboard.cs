@@ -10,25 +10,32 @@ using System.Windows.Forms;
 
 namespace Student_Assessment_System_with_Item_Analysis
 {
-    public partial class MainPanel              : Form
+    public partial class FrmAdmindashboard : Form
     {
-        public Admindashboard()
+
+        public FrmAdmindashboard()
         {
             InitializeComponent();
-        }
 
-        private void Admindashboard_Load(object sender, EventArgs e)
-        {
+             LoadUserControl(new UserManagement());
 
         }
 
-        private void LoadPage(UserControl page)
+
+        private void LoadUserControl(UserControl uc)
         {
-            panelContent.Controls.Clear();
+           
+        }
 
-            page.Dock = DockStyle.Fill;
 
-            panelContent.Controls.Add(page);
+        private void btnDashboard_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new UserManagement());
+        }
+
+        private void FrmAdmindashboard_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
