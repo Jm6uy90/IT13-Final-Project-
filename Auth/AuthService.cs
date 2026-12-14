@@ -13,6 +13,14 @@ namespace Student_Assessment_System_with_Item_Analysis
         /// <param name="role">"Admin", "Teacher" or "Student"</param>
         /// <returns>true if the credentials are valid for that role</returns>
         bool Authenticate(string username, string password, string role);
+        UserIdentity AuthenticateUser(string username, string password, string role);
+    }
+
+    public sealed class UserIdentity
+    {
+        public int UserId { get; set; }
+        public string Username { get; set; }
+        public string Role { get; set; }
     }
 
     /// <summary>
@@ -32,10 +40,15 @@ namespace Student_Assessment_System_with_Item_Analysis
 
         public bool Authenticate(string username, string password, string role)
         {
+            return AuthenticateUser(username, password, role) != null;
+        }
+
+        public UserIdentity AuthenticateUser(string username, string password, string role)
+        {
             string[] account;
-            if (!Accounts.TryGetValue(role ?? "", out account)) return false;
-            return string.Equals(username, account[0], StringComparison.OrdinalIgnoreCase)
-                   && password == account[1];
+            if (!Accounts.TryGetValue(role ?? "", out account)) return null;
+            if (!string.Equals(username, account[0], StringComparison.OrdinalIgnoreCase) || password != account[1]) return null;
+            return new UserIdentity { UserId = 0, Username = account[0], Role = role };
         }
     }
 }
