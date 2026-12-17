@@ -62,7 +62,7 @@ namespace Student_Assessment_System_with_Item_Analysis
             catch (Exception)
             {
                 lblError.Visible = true;
-                lblError.Text = "Unable to sign in because the authentication service is unavailable. Please try again.";
+                lblError.Text = "Sign -in is temporarily unavailable. Please try again later.";
                 LoginBtn.Enabled = true;
                 return;
             }
@@ -70,7 +70,7 @@ namespace Student_Assessment_System_with_Item_Analysis
             if (!authenticated)
             {
                 textBox2.Clear();
-                lblError.Text = "Invalid credentials or inactive account.";
+                lblError.Text = "Incorrect username or password, or your account has been deactivated.";
                 lblError.Visible = true;
                 textBox2.Focus();
                 LoginBtn.Enabled = true;
