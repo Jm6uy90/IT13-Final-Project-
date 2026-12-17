@@ -1,7 +1,9 @@
 using System;
 using System.Data;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
+using static Student_Assessment_System_with_Item_Analysis.FormLayout;
 
 namespace Student_Assessment_System_with_Item_Analysis
 {
@@ -14,7 +16,11 @@ namespace Student_Assessment_System_with_Item_Analysis
             InitializeComponent();
             UiTheme.Apply(this);
 
-            navButtons = new[] { btnDashboard, btnUsers, btnAcademic, button5, button8, button9, button15 };
+            var enrollments = new Button { Name = "btnEnrollments", Text = "Enrolled Students" };
+            var admins = new Button { Name = "btnAdmins", Text = "Administrators" };
+            navButtons = new[] { btnDashboard, btnUsers, btnAcademic, button5, button8, button9, enrollments, admins, button15 };
+            enrollments.Click += (s, e) => NavigateTo(tabPage4, enrollments);
+            admins.Click += (s, e) => NavigateTo(tabPage5, admins);
             UiTheme.StyleSidebarAppearance(pnlSidebar, navButtons);
             UiTheme.SelectSidebarButton(btnDashboard, navButtons);
 
@@ -41,20 +47,53 @@ namespace Student_Assessment_System_with_Item_Analysis
             button14.Click += (s, e) => SearchStudents();
             button16.Click += (s, e) => ChangeSelectedUserStatus(dataGridView5, "Active");
             button17.Click += (s, e) => ChangeSelectedUserStatus(dataGridView5, "Inactive");
-            button18.Click += (s, e) => RefreshRoleUsers(dataGridView5, "Admin", textBox6.Text.Trim());
-            button19.Click += (s, e) => RefreshRoleUsers(dataGridView1, "Teacher", textBox7.Text.Trim());
+            button18.Click += (s, e) => RunSafely(() => RefreshRoleUsers(dataGridView5, "Admin", textBox6.Text.Trim()));
+            button19.Click += (s, e) => RunSafely(() => RefreshRoleUsers(dataGridView1, "Teacher", textBox7.Text.Trim()));
 
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox1.Items.Clear();
             comboBox1.Items.AddRange(new object[] { "Active", "Inactive" });
             comboBox1.SelectedIndex = 0;
 
-            foreach (Button button in new[] { btnAddUser, btnUpdateUser, btnDeactivate, btnSaveRecord,
-                button1, button2, button3, button4, button6, button7, button10, button11, button12,
-                button14, button16, button17, button18, button19, button13 })
-                UiTheme.ApplyButton(button);
-
+            btnAcademic.Text = "Subject Setup";
+            label5.Text = "Teachers";
+            label6.Text = "Students";
+            label18.Text = "Administrators";
+            Dashboard(this, pnlSidebar, lblBrand, tbcAdmin, navButtons, button13);
+            Page(tabDashboard, (48, lblDashboardHeader),
+                (66, Metrics(lblTotalUsers, lblTotalTeachers, lblTotalStudents, lblTotalSubjects)),
+                (36, lblActivity), (-1, dgvActivity));
+            Page(tabUsers, (48, lblUsersHeader), (44, Actions(btnAddUser, btnUpdateUser, btnDeactivate)), (-1, dgvUsers));
+            Page(Teacher, (48, lblAcademicHeader),
+                (64, Line((-2, Field(lblCode, txtCode)), (-3, Field(label1, textBox1)),
+                          (-3, Field(lblRecordType, textBox2)), (-2, Field(label2, comboBox1)))),
+                (44, Actions(btnSaveRecord, button2, button1)), (-1, dgvRecords));
+            label4.Visible = label8.Visible = false;
+            SetupDirectory(tabPage1, label5, label19, textBox7, button19, label3, button3, button4, dataGridView1);
+            SetupDirectory(tabPage2, label6, label16, textBox5, button14, label7, button6, button7, dataGridView2);
+            SetupDirectory(tabPage5, label18, label14, textBox6, button18, label17, button16, button17, dataGridView5);
+            button10.Text = "Save";
+            label12.Visible = label13.Visible = false;
+            Page(tabPage3, (48, label9), (64, Line((-1, Field(label10, textBox3)), (-1, Field(label11, textBox4)))),
+                (44, Actions(button10, button12, button11)), (-1, dataGridView3));
+            label15.Text = "Enrolled Students";
+            Page(tabPage4, (48, label15), (-1, dataGridView4));
             Load += (s, e) => RefreshAll();
+        }
+
+        private static void SetupDirectory(TabPage page, Label header, Label caption, TextBox query, Button search,
+            Label actions, Button activate, Button deactivate, DataGridView grid)
+        {
+            caption.Text = "Search by ID, name, username or email";
+            actions.Visible = false;
+            Page(page, (48, header), (28, caption),
+                (44, Line((-1, query), (108, search), (108, activate), (118, deactivate))), (-1, grid));
+            query.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode != Keys.Enter) return;
+                e.SuppressKeyPress = true;
+                search.PerformClick();
+            };
         }
 
         private void SidebarButton_Click(object sender, EventArgs e)
@@ -115,6 +154,14 @@ namespace Student_Assessment_System_with_Item_Analysis
         private void RefreshRoleUsers(DataGridView grid, string role, string query)
         {
             FillUserGrid(grid, AppData.GetUsers(role, query));
+            if (grid == dataGridView2)
+            {
+                var courses = AppData.GetSectionEnrollments().AsEnumerable()
+                    .Where(row => row.Field<string>("status") == "Active")
+                    .ToLookup(row => Convert.ToInt32(row["student_id"]), row => row.Field<string>("subject_name"));
+                foreach (DataGridViewRow row in grid.Rows)
+                    row.Cells[Column5.Index].Value = string.Join(", ", courses[(int)row.Tag].Distinct());
+            }
         }
 
         private static void FillUserGrid(DataGridView grid, DataTable users)
@@ -123,7 +170,8 @@ namespace Student_Assessment_System_with_Item_Analysis
             foreach (DataRow user in users.Rows)
             {
                 int index = grid.Rows.Add(user["id"], user["first_name"], user["middle_name"], user["last_name"],
-                    user["email"], user["role"], user["status"]);
+                    user["email"], user["role"]);
+                grid.Rows[index].Cells[grid.Columns.Count - 1].Value = user["status"];
                 grid.Rows[index].Tag = Convert.ToInt32(user["id"]);
             }
         }
@@ -167,7 +215,12 @@ namespace Student_Assessment_System_with_Item_Analysis
         {
             using (var manager = new Student_Assessment_System_with_Item_Analysis.Admin.SectionManager())
                 manager.ShowDialog(this);
-            RunSafely(() => { RefreshEnrolledStudents(); RefreshDashboard(); });
+            RunSafely(() =>
+            {
+                RefreshEnrolledStudents();
+                RefreshRoleUsers(dataGridView2, "Student", textBox5.Text.Trim());
+                RefreshDashboard();
+            });
         }
 
         private void AddUser_Click()
@@ -246,11 +299,6 @@ namespace Student_Assessment_System_with_Item_Analysis
 
         private void SearchStudents()
         {
-            if (string.IsNullOrWhiteSpace(textBox5.Text))
-            {
-                MessageBox.Show(this, "Enter a student ID to search.", "Students", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
             RunSafely(() => RefreshRoleUsers(dataGridView2, "Student", textBox5.Text.Trim()));
         }
 
@@ -269,6 +317,9 @@ namespace Student_Assessment_System_with_Item_Analysis
             {
                 lblActivity.Text = "Database operation failed; check the connection.";
                 lblActivity.ForeColor = UiTheme.Danger;
+                if (tbcAdmin.SelectedTab != tabDashboard)
+                    MessageBox.Show(this, "The operation failed. Check the entered data and database connection.",
+                        "Administration", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Windows.Forms;
+using static Student_Assessment_System_with_Item_Analysis.FormLayout;
 
 namespace Student_Assessment_System_with_Item_Analysis
 {
@@ -19,6 +20,15 @@ namespace Student_Assessment_System_with_Item_Analysis
             this.teacherUsername = teacherUsername;
             Text = "Add question";
             StartPosition = FormStartPosition.CenterParent;
+            Window(this, 760, 610, 560, 520);
+            btnDeleteQuestion.Text = "Clear";
+            Page(panel1, (52, lblQuestionBankHeader),
+                (62, Line((-2, Field(lblSubject, cmbSubject)), (-2, Field(lblTopic, txtTopic)), (-1, Field(lblPoints, numPoints)))),
+                (62, Line((-2, Field(lblDifficulty, cmbDifficulty)), (-2, Field(lblCognitive, cmbCognitive)), (-1, Field(lblCorrect, cmbCorrect)))),
+                (-1, Field(lblQuestion, richTextBox1)),
+                (62, Line((-1, Field(lblChoiceA, txtChoiceA)), (-1, Field(lblChoiceB, textBox1)))),
+                (62, Line((-1, Field(lblChoiceC, textBox2)), (-1, Field(label1, textBox3)))),
+                (48, Line((-1, null), (120, btnDeleteQuestion), (120, btnSaveQuestion))));
             btnSaveQuestion.Click += SaveQuestion_Click;
             btnDeleteQuestion.Click += DeleteQuestion_Click;
             numPoints.Minimum = 1;

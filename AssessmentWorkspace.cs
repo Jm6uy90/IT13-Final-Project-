@@ -188,7 +188,8 @@ namespace Student_Assessment_System_with_Item_Analysis
         internal static List<AssessmentSubmission> GetSubmissionsForStudent(string username)
         {
             return Submissions.Where(submission => string.Equals(submission.Student, username, StringComparison.OrdinalIgnoreCase))
-                .OrderByDescending(submission => submission.SubmittedAt).ToList();
+                .OrderByDescending(submission => submission.SubmittedAt)
+                .ThenByDescending(submission => submission.AttemptId).ToList();
         }
 
         internal static AssessmentQuestion AddQuestion(string teacherUsername, string subject, string topic, int points,

@@ -394,6 +394,12 @@ namespace Student_Assessment_System_with_Item_Analysis
 
         internal static void CreateUser(string first, string middle, string last, string email, string username, string password, string role, string status)
         {
+            // New demo accounts use readable passwords. Reserve the legacy hash format for existing users.
+            if (string.IsNullOrWhiteSpace(password) || password.Length > 255)
+                throw new ArgumentException("Enter a nonblank password of up to 255 characters.");
+            if (PasswordHasher.IsLegacyHashFormat(password))
+                throw new ArgumentException("This password resembles a stored password hash. Choose another password.");
+
             using (var connection = DBConnection.GetConnection())
             using (var command = new MySqlCommand(@"INSERT INTO users (first_name,middle_name,last_name,email,username,password,role,status)
                 VALUES (@first,@middle,@last,@email,@username,@password,@role,@status)", connection))
@@ -403,7 +409,7 @@ namespace Student_Assessment_System_with_Item_Analysis
                 command.Parameters.AddWithValue("@last", last);
                 command.Parameters.AddWithValue("@email", email);
                 command.Parameters.AddWithValue("@username", username);
-                command.Parameters.AddWithValue("@password", PasswordHasher.Hash(password));
+                command.Parameters.AddWithValue("@password", password);
                 command.Parameters.AddWithValue("@role", role);
                 command.Parameters.AddWithValue("@status", status);
                 connection.Open();
@@ -530,22 +536,17 @@ namespace Student_Assessment_System_with_Item_Analysis
 
     internal static class PasswordHasher
     {
-        internal static string Hash(string password)
+        internal static bool IsLegacyHashFormat(string value)
         {
-            byte[] salt = new byte[16];
-            using (var random = System.Security.Cryptography.RandomNumberGenerator.Create()) random.GetBytes(salt);
-            using (var derive = new System.Security.Cryptography.Rfc2898DeriveBytes(password, salt, 100000))
-            {
-                byte[] hash = derive.GetBytes(32);
-                return "PBKDF2$100000$" + Convert.ToBase64String(salt) + "$" + Convert.ToBase64String(hash);
-            }
+            return value.StartsWith("PBKDF2$", StringComparison.Ordinal) && value.Split('$').Length == 4;
         }
 
         internal static bool Verify(string password, string stored)
         {
-            if (stored == null) return false;
+            if (string.IsNullOrEmpty(stored) || string.IsNullOrEmpty(password)) return false;
+            if (!IsLegacyHashFormat(stored)) return string.Equals(password, stored, StringComparison.Ordinal);
+
             string[] parts = stored.Split('$');
-            if (parts.Length != 4 || parts[0] != "PBKDF2") return string.Equals(password, stored, StringComparison.Ordinal);
             int iterations;
             byte[] salt, expected;
             try
@@ -555,6 +556,7 @@ namespace Student_Assessment_System_with_Item_Analysis
                 expected = Convert.FromBase64String(parts[3]);
             }
             catch { return false; }
+            if (iterations < 1 || salt.Length < 8 || expected.Length == 0) return false;
             using (var derive = new System.Security.Cryptography.Rfc2898DeriveBytes(password, salt, iterations))
             {
                 byte[] actual = derive.GetBytes(expected.Length);

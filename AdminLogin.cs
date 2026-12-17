@@ -11,10 +11,14 @@ namespace Student_Assessment_System_with_Item_Analysis
         {
             InitializeComponent();
             UiTheme.Apply(this);
+            FormLayout.SignIn(this, panel2, panel1, label3, lblSubtitle, lblError, checkBox1, LoginBtn, linkLabel1,
+                FormLayout.Field(label1, textBox1), FormLayout.Field(label2, textBox2));
             textBox1.TextChanged += (s, e) => lblError.Visible = false;
             textBox2.TextChanged += (s, e) => lblError.Visible = false;
             linkLabel1.LinkClicked += (s, e) =>
             {
+                textBox2.Clear();
+                checkBox1.Checked = false;
                 Hide();
                 using (Register register = new Register()) register.ShowDialog();
                 if (!IsDisposed)
@@ -65,25 +69,39 @@ namespace Student_Assessment_System_with_Item_Analysis
 
             if (!authenticated)
             {
-                lblError.Visible = true;
-                lblError.Text = "Invalid credentials or inactive account.";
                 textBox2.Clear();
+                lblError.Text = "Invalid credentials or inactive account.";
+                lblError.Visible = true;
                 textBox2.Focus();
                 LoginBtn.Enabled = true;
                 return;
             }
 
-            Hide();
-            Form dashboard;
-            if (role == "Teacher") dashboard = new TeacherForm(username);
-            else if (role == "Student") dashboard = new StudentForm(username);
-            else dashboard = new AdminForm();
-            using (dashboard) dashboard.ShowDialog(this);
             textBox2.Clear();
-            lblError.Visible = false;
-            LoginBtn.Enabled = true;
-            Show();
-            Activate();
+            checkBox1.Checked = false;
+            try
+            {
+                Form dashboard;
+                switch (role)
+                {
+                    case "Teacher": dashboard = new TeacherForm(username); break;
+                    case "Student": dashboard = new StudentForm(username); break;
+                    case "Admin": dashboard = new AdminForm(); break;
+                    default:
+                        lblError.Text = "This account has no supported role.";
+                        lblError.Visible = true;
+                        return;
+                }
+                Hide();
+                using (dashboard) dashboard.ShowDialog(this);
+            }
+            finally
+            {
+                LoginBtn.Enabled = true;
+                Show();
+                Activate();
+                textBox2.Focus();
+            }
         }
 
         private void FrmAdmin_Load(object sender, EventArgs e)

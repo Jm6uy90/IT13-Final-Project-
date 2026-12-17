@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Data;
 using System.Drawing.Printing;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
+using static Student_Assessment_System_with_Item_Analysis.FormLayout;
 
 namespace Student_Assessment_System_with_Item_Analysis
 {
@@ -27,6 +29,10 @@ namespace Student_Assessment_System_with_Item_Analysis
             navButtons = new[] { btnDashboard, btnQuestionBank, btnCreateTest, btnAdmin, btnAnalysis, btnReports };
             UiTheme.StyleSidebarAppearance(pnlSidebar, navButtons);
             UiTheme.SelectSidebarButton(btnDashboard, navButtons);
+            LayoutTeacherPages();
+            cmbSection.SelectedIndexChanged += (s, e) => RefreshQuestionChoices();
+            cmbReportType.SelectedIndexChanged += (s, e) => dgvReport.Rows.Clear();
+            cmbReportTest.SelectedIndexChanged += (s, e) => dgvReport.Rows.Clear();
             btnSaveQuestion.Click += (s, e) => AddQuestion();
             btnDeleteQuestion.Click += (s, e) => DeleteQuestion();
             btnPublish.Click += (s, e) => PublishTest();
@@ -41,10 +47,9 @@ namespace Student_Assessment_System_with_Item_Analysis
             btnGenerate.Click += (s, e) => GenerateReport();
             btnExport.Click += (s, e) => ExportReport();
             button1.Click += (s, e) => Close();
-            UiTheme.ApplyButton(button1);
             numPassing.Minimum = 1;
             numPassing.Maximum = 100;
-            if (numPassing.Value < numPassing.Minimum || numPassing.Value > numPassing.Maximum) numPassing.Value = 75;
+            numPassing.Value = 75;
             numDuration.Minimum = 1;
             numDuration.Maximum = 600;
             numDuration.Value = 60;
@@ -54,17 +59,59 @@ namespace Student_Assessment_System_with_Item_Analysis
             Load += (s, e) => RefreshAll();
         }
 
+        private void LayoutTeacherPages()
+        {
+            Dashboard(this, pnlSidebar, lblBrand, tbcTeacher, navButtons, button1);
+            Page(tabDashboard, (48, lblDashboardHeader),
+                (66, Metrics(lblTotalTests, lblTotalQuestions, lblTotalSubmissions, lblPoorItems)),
+                (32, lblUpcoming), (-1, dgvUpcoming), (32, lblRecent), (-1, dgvRecent));
+            Page(tabQuestionBank, (48, lblQuestionBankHeader),
+                (44, Actions(btnSaveQuestion, btnDeleteQuestion)), (-1, dgvQuestions));
+            clbQuestions.IntegralHeight = false;
+            clbQuestions.HorizontalScrollbar = true;
+            Page(tabCreateTest, (48, lblCreateTestHeader),
+                (64, Line((-4, Field(lblTitle, txtTitle)), (-2, Field(lblType, cmbType)), (-4, Field(lblSection, cmbSection)))),
+                (64, Line((154, Field(lblPassing, numPassing)), (-1, Field(lblInstructions, txtInstructions)),
+                          (154, Field(lblDuration, numDuration)))),
+                (28, lblSelect), (-1, clbQuestions), (46, Actions(btnPublish)));
+            Page(tabAdmin, (48, lblAdminHeader), (-1, dgvTests),
+                (32, Line((-1, chkRandomQuestions), (-1, chkRandomChoices))),
+                (32, Line((-1, chkShowAnswers), (-1, chkAllowReview))),
+                (46, Actions(btnOpenTest, btnCloseTest)));
+            Page(tabAnalysis, (48, lblAnalysisHeader), (60, Field(lblAnalysisTest, cmbAnalysisTest)),
+                (-3, dgvItems), (32, lblDistractors), (-2, dgvDistractors));
+            Page(tabReports, (48, lblReportsHeader),
+                (60, Line((-2, Field(lblReportType, cmbReportType)), (-3, Field(lblReportTest, cmbReportTest)))),
+                (44, Actions(btnGenerate, btnExport)), (-1, dgvReport));
+            tbcTeacher.SelectedIndexChanged += (s, e) => RefreshPage();
+        }
+
         private void SidebarButton_Click(object sender, EventArgs e)
         {
-            string tabName = "tab" + ((Button)sender).Name.Substring(3);
-            if (tbcTeacher.TabPages.ContainsKey(tabName)) tbcTeacher.SelectedTab = tbcTeacher.TabPages[tabName];
-            Button active = navButtons.FirstOrDefault(b => "tab" + b.Name.Substring(3) == tabName);
-            if (active != null) UiTheme.SelectSidebarButton(active, navButtons);
-            if (tabName == "tabQuestionBank") RefreshQuestions();
-            if (tabName == "tabCreateTest") RefreshQuestionChoices();
-            if (tabName == "tabAdmin") RefreshTests();
-            if (tabName == "tabAnalysis") RefreshAnalysisTests();
-            if (tabName == "tabReports") RefreshReportTests();
+            int index = Array.IndexOf(navButtons, sender);
+            if (index < 0) return;
+            if (index == tbcTeacher.SelectedIndex) RefreshPage();
+            else tbcTeacher.SelectedIndex = index;
+        }
+
+        private void RefreshPage()
+        {
+            try
+            {
+                AssessmentWorkspace.Refresh();
+                var page = tbcTeacher.SelectedTab;
+                if (page == tabDashboard) RefreshDashboard();
+                else if (page == tabQuestionBank) RefreshQuestions();
+                else if (page == tabCreateTest) RefreshSections();
+                else if (page == tabAdmin) RefreshTests();
+                else if (page == tabAnalysis) RefreshAnalysisTests();
+                else if (page == tabReports) RefreshReportTests();
+            }
+            catch (Exception)
+            {
+                MessageBox.Show(this, "Unable to refresh this page. Check the database connection.",
+                    "Teacher", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void RefreshAll()
@@ -73,7 +120,8 @@ namespace Student_Assessment_System_with_Item_Analysis
             {
                 AssessmentWorkspace.Refresh();
                 RefreshSections();
-                RefreshQuestions(); RefreshQuestionChoices(); RefreshTests(); RefreshAnalysisTests(); RefreshReportTests(); RefreshDashboard();
+                RefreshQuestions();
+                RefreshTests();
             }
             catch (Exception)
             {
@@ -91,10 +139,14 @@ namespace Student_Assessment_System_with_Item_Analysis
                 if (!sections.Columns.Contains("display_name")) sections.Columns.Add("display_name", typeof(string));
                 foreach (System.Data.DataRow row in sections.Rows)
                     row["display_name"] = Convert.ToString(row["subject_code"]) + " | " + Convert.ToString(row["name"]) + " | " + Convert.ToString(row["term"]);
+                var selectedId = cmbSection.SelectedValue;
                 cmbSection.DataSource = null;
                 cmbSection.DisplayMember = "display_name";
                 cmbSection.ValueMember = "id";
                 cmbSection.DataSource = sections;
+                if (selectedId != null && sections.AsEnumerable().Any(row => row["id"].Equals(selectedId)))
+                    cmbSection.SelectedValue = selectedId;
+                RefreshQuestionChoices();
                 if (sections.Rows.Count == 0)
                 {
                     btnPublish.Enabled = false;
@@ -161,7 +213,6 @@ namespace Student_Assessment_System_with_Item_Analysis
                 int index = dgvQuestions.Rows.Add(question.Prompt, question.Topic, question.Difficulty, answer);
                 dgvQuestions.Rows[index].Tag = question;
             }
-            RefreshQuestionChoices();
             RefreshDashboard();
         }
 
@@ -197,9 +248,14 @@ namespace Student_Assessment_System_with_Item_Analysis
 
         private void RefreshQuestionChoices()
         {
+            var section = cmbSection.SelectedItem as DataRowView;
+            if (section == null) return;
+            int subjectId = Convert.ToInt32(section["subject_id"]);
+            var uncheckedIds = new HashSet<int>(clbQuestions.Items.Cast<AssessmentQuestion>()
+                .Where(q => !clbQuestions.CheckedItems.Contains(q)).Select(q => q.Id));
             clbQuestions.Items.Clear();
-            clbQuestions.Items.Clear();
-            foreach (var question in AssessmentWorkspace.GetQuestionsForTeacher(teacherUsername)) clbQuestions.Items.Add(question, true);
+            foreach (var question in AssessmentWorkspace.Questions.Where(q => q.SubjectId == subjectId))
+                clbQuestions.Items.Add(question, !uncheckedIds.Contains(question.Id));
         }
 
         private void PublishTest()
@@ -222,6 +278,7 @@ namespace Student_Assessment_System_with_Item_Analysis
                     decimal.ToInt32(numPassing.Value), txtInstructions.Text.Trim(), selected,
                     Convert.ToInt32(cmbSection.SelectedValue), decimal.ToInt32(numDuration.Value));
                 txtTitle.Clear(); txtInstructions.Clear();
+                RefreshQuestionChoices();
                 RefreshTests(); RefreshDashboard();
                 lblCreateTestHeader.Text = "Test created and assigned to " + cmbSection.Text;
                 lblCreateTestHeader.ForeColor = UiTheme.Ink;
@@ -281,10 +338,10 @@ namespace Student_Assessment_System_with_Item_Analysis
         {
             dgvItems.Rows.Clear(); dgvDistractors.Rows.Clear();
             var test = cmbAnalysisTest.SelectedItem as AssessmentTest;
-            if (test == null) return;
+            if (test == null) { lblAnalysisHeader.Text = "Item Analysis"; return; }
             var attempts = AssessmentWorkspace.Submissions.Where(s => s.Test == test).OrderByDescending(s => s.Score).ToList();
             int groupSize = Math.Max(1, (int)Math.Ceiling(attempts.Count * 0.27));
-            lblAnalysisHeader.Text = test.Title + " | " + attempts.Count + " submissions" +
+            lblAnalysisHeader.Text = test.Title + " | " + attempts.Count + (attempts.Count == 1 ? " submission" : " submissions") +
                 (attempts.Count < 30 ? " | sample below 30" : "");
             for (int i = 0; i < test.Questions.Count; i++)
             {
@@ -304,7 +361,7 @@ namespace Student_Assessment_System_with_Item_Analysis
                     int total = attempts.Count(s => i < s.Answers.Length && s.Answers[i] == choice);
                     int up = attempts.Take(groupSize).Count(s => i < s.Answers.Length && s.Answers[i] == choice);
                     int low = attempts.Skip(Math.Max(0, attempts.Count - groupSize)).Count(s => i < s.Answers.Length && s.Answers[i] == choice);
-                    dgvDistractors.Rows.Add(((char)('A' + choice)) + ". " + question.Choices[choice], total, up, low);
+                    dgvDistractors.Rows.Add((i + 1) + ". " + ((char)('A' + choice)) + ". " + question.Choices[choice], total, up, low);
                 }
             }
         }
@@ -365,6 +422,7 @@ namespace Student_Assessment_System_with_Item_Analysis
 
         private void RefreshReportTests()
         {
+            dgvReport.Rows.Clear();
             object selected = cmbReportTest.SelectedItem;
             cmbReportTest.Items.Clear();
             foreach (var test in AssessmentWorkspace.GetTestsForTeacher(teacherUsername)) cmbReportTest.Items.Add(test);

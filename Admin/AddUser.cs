@@ -2,6 +2,7 @@ using System;
 using System.Data;
 using System.Linq;
 using System.Windows.Forms;
+using static Student_Assessment_System_with_Item_Analysis.FormLayout;
 
 namespace Student_Assessment_System_with_Item_Analysis.Admin
 {
@@ -11,6 +12,17 @@ namespace Student_Assessment_System_with_Item_Analysis.Admin
         {
             InitializeComponent();
             UiTheme.Apply(this);
+            Text = "Add user";
+            StartPosition = FormStartPosition.CenterParent;
+            Window(this, 580, 404, 460, 388);
+            label9.Visible = textBox6.Visible = false;
+            label3.Text = "Middle name (optional)";
+            Page(this, (56, label8),
+                (62, Line((-1, Field(label1, textBox3)), (-1, Field(label3, textBox1)))),
+                (62, Line((-1, Field(label2, textBox2)), (-1, Field(label4, textBox4)))),
+                (62, Line((-1, Field(label6, cmbRole)), (-1, Field(label7, comboBox1)))),
+                (62, Field(label5, textBox5)), (-1, null),
+                (44, Line((-1, null), (120, button1), (120, button2))));
             textBox5.UseSystemPasswordChar = true;
             button1.Click += (s, e) => { DialogResult = DialogResult.Cancel; Close(); };
             button2.Click += Save_Click;
@@ -63,8 +75,7 @@ namespace Student_Assessment_System_with_Item_Analysis.Admin
             }
             catch (Exception ex)
             {
-                label8.Text = "Could not save user: " + ex.Message;
-                label8.ForeColor = UiTheme.Danger;
+                MessageBox.Show(this, "Could not save user: " + ex.Message, "Add user", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
     }

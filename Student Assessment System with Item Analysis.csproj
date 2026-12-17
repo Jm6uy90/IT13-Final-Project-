@@ -113,6 +113,7 @@
     <Compile Include="AppData.cs" />
     <Compile Include="AssessmentWorkspace.cs" />
     <Compile Include="UiTheme.cs" />
+    <Compile Include="FormLayout.cs" />
     <Compile Include="Overview.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -184,6 +185,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Admin\AdminForm.resx">
       <DependentUpon>AdminForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\SectionManager.resx">
+      <DependentUpon>SectionManager.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Overview.resx">
       <DependentUpon>Overview.cs</DependentUpon>

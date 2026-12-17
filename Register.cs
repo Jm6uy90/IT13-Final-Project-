@@ -9,6 +9,14 @@ namespace Student_Assessment_System_with_Item_Analysis
         {
             InitializeComponent();
             UiTheme.Apply(this);
+            panel3.Visible = false;
+            // The artwork in pictureBox3 already includes the logo and tagline.
+            pictureBox1.Visible = pictureBox2.Visible = AdminLogin.Visible = lblTagline.Visible = false;
+            label6.Text = "Middle name (optional)";
+            FormLayout.SignIn(this, panel2, panel1, label3, lblSubtitle, lblError, checkBox1, LoginBtn, linkLabel1,
+                FormLayout.Line((-1, FormLayout.Field(label5, textBox4)), (-1, FormLayout.Field(label6, textBox3))),
+                FormLayout.Line((-1, FormLayout.Field(label7, textBox5)), (-1, FormLayout.Field(label4, textBox6))),
+                FormLayout.Field(label1, textBox1), FormLayout.Field(label2, textBox2));
             Text = "Create administrator account";
             textBox2.UseSystemPasswordChar = true;
             checkBox1.CheckedChanged += (s, e) => textBox2.UseSystemPasswordChar = !checkBox1.Checked;
@@ -31,19 +39,19 @@ namespace Student_Assessment_System_with_Item_Analysis
         {
             if (string.IsNullOrWhiteSpace(textBox4.Text) || string.IsNullOrWhiteSpace(textBox5.Text) ||
                 string.IsNullOrWhiteSpace(textBox1.Text) || string.IsNullOrWhiteSpace(textBox2.Text) ||
-                string.IsNullOrWhiteSpace(textBox3.Text) || string.IsNullOrWhiteSpace(textBox6.Text))
+                string.IsNullOrWhiteSpace(textBox6.Text))
             {
-                ShowValidation("Complete all fields before registering.");
+                ShowError("Complete all required fields before registering.");
                 return;
             }
             if (!textBox6.Text.Contains("@"))
             {
-                ShowValidation("Enter a valid email address.");
+                ShowError("Enter a valid email address.");
                 return;
             }
             if (textBox2.Text.Length < 8)
             {
-                ShowValidation("Use a password with at least 8 characters.");
+                ShowError("Use a password with at least 8 characters.");
                 return;
             }
             try
@@ -65,12 +73,6 @@ namespace Student_Assessment_System_with_Item_Analysis
         {
             lblError.Text = message;
             lblError.Visible = true;
-        }
-
-        private void ShowValidation(string message)
-        {
-            ShowError(message);
-            MessageBox.Show(this, message, "Registration", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 }

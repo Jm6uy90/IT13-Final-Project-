@@ -64,7 +64,13 @@ namespace Student_Assessment_System_with_Item_Analysis
             button.FlatAppearance.MouseOverBackColor = Color.FromArgb(67, 56, 202);
             button.Cursor = Cursors.Hand;
             button.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            button.BackColor = text.Contains("deactivate") || text.Contains("delete") ? Danger : Primary;
+            var color = text.Contains("deactivate") || text.Contains("delete") ? Danger : Primary;
+            button.BackColor = button.Enabled ? color : Border;
+            button.EnabledChanged += (s, e) =>
+            {
+                if (!button.Enabled && button.BackColor == color) button.BackColor = Border;
+                else if (button.Enabled && button.BackColor == Border) button.BackColor = color;
+            };
             button.ForeColor = Surface;
         }
 
@@ -78,7 +84,8 @@ namespace Student_Assessment_System_with_Item_Analysis
             grid.ColumnHeadersDefaultCellStyle.BackColor = Ink;
             grid.ColumnHeadersDefaultCellStyle.ForeColor = Surface;
             grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 0, 0);
+            grid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Ink;
+            grid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Surface;
             grid.DefaultCellStyle.BackColor = Surface;
             grid.DefaultCellStyle.ForeColor = Ink;
             grid.DefaultCellStyle.Font = new Font("Segoe UI", 9F);
@@ -86,34 +93,31 @@ namespace Student_Assessment_System_with_Item_Analysis
             grid.DefaultCellStyle.SelectionForeColor = Ink;
             grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 252);
             grid.RowTemplate.Height = 34;
-            grid.ColumnHeadersHeight = 38;
+            grid.RowTemplate.MinimumHeight = 34;
+            grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.DisplayedCellsExceptHeaders;
             grid.RowHeadersVisible = false;
             grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             grid.MultiSelect = false;
-            grid.AllowUserToResizeRows = false;
-        }
-
-        internal static void StyleSidebar(Panel sidebar, params Button[] buttons)
-        {
-            sidebar.BackColor = Ink;
-            sidebar.Width = 220;
-            int y = 78;
-            foreach (Button button in buttons)
+            grid.ReadOnly = true;
+            grid.AllowUserToAddRows = false;
+            grid.AllowUserToDeleteRows = false;
+            grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(4, 8, 4, 8);
+            grid.DefaultCellStyle.Padding = new Padding(4, 0, 4, 0);
+            foreach (DataGridViewColumn column in grid.Columns)
             {
-                button.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-                button.Location = new Point(12, y);
-                button.Size = new Size(sidebar.ClientSize.Width - 24, 44);
-                button.FlatStyle = FlatStyle.Flat;
-                button.FlatAppearance.BorderSize = 0;
-                button.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
-                button.BackColor = Ink;
-                button.ForeColor = Color.FromArgb(226, 232, 240);
-                button.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
-                button.TextAlign = ContentAlignment.MiddleLeft;
-                button.Padding = new Padding(12, 0, 0, 0);
-                button.Cursor = Cursors.Hand;
-                y += 50;
+                string header = column.HeaderText;
+                column.MinimumWidth = header == "Discrimination" ? 126 : header == "Subject" ? 112 : 64;
+                column.FillWeight = header == "Subject" ? 145 : 100;
+                if (header == "Remarks" || header == "Subject" || header == "Course" || header == "Question")
+                    column.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+                if (header == "Question" || header == "Choice" || header == "Email" || header == "Remarks")
+                    column.FillWeight = 180;
+                else if (header == "ID" || header == "Item" || header == "Key" || header == "Student ID")
+                    column.FillWeight = 65;
             }
+            grid.AllowUserToResizeRows = false;
         }
 
         internal static void StyleSidebarAppearance(Panel sidebar, params Button[] buttons)
