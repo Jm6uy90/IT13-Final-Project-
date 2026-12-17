@@ -16,6 +16,14 @@ namespace Student_Assessment_System_with_Item_Analysis
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            try
+            {
+                AppData.EnsureDatabase();
+            }
+            catch (Exception)
+            {
+                // Let the login screen show authentication/database errors inline.
+            }
             Application.Run(new FrmAdmin());
         }
     }

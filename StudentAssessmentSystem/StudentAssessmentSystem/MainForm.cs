@@ -14,22 +14,25 @@ namespace StudentAssessmentSystem
         public MainForm(string role, string userName)
         {
             this.role = role;
-            Text = "Student Assessment System - " + role;
-            Size = new Size(1200, 750);
-            MinimumSize = new Size(1100, 700);
+            Text = "Campus Assess | " + role;
+            Size = new Size(1360, 820);
+            MinimumSize = new Size(1120, 700);
             StartPosition = FormStartPosition.CenterScreen;
 
-            content = new Panel { Dock = DockStyle.Fill, BackColor = Ui.Bg };
-            sidebar = new Panel { Dock = DockStyle.Left, Width = 220, BackColor = Ui.Dark };
+            content = new Panel { Dock = DockStyle.Fill, BackColor = Ui.Bg, AutoScroll = true, Padding = new Padding(14) };
+            sidebar = new Panel { Dock = DockStyle.Left, Width = 238, BackColor = Ui.Dark };
 
-            Panel top = new Panel { Dock = DockStyle.Top, Height = 50, BackColor = Color.White };
+            Panel top = new Panel { Dock = DockStyle.Top, Height = 68, BackColor = Color.White, Padding = new Padding(22, 0, 22, 0) };
             top.Controls.Add(new Label
             {
-                Text = "Welcome, " + userName + "  (" + role + ")",
-                Font = new Font("Segoe UI", 11, FontStyle.Bold),
+                Text = "Good day, " + userName,
+                Font = new Font("Segoe UI", 12, FontStyle.Bold),
                 AutoSize = true,
-                Location = new Point(15, 14)
+                ForeColor = Ui.Dark,
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                Location = new Point(1030, 22)
             });
+            top.Controls.Add(new Label { Text = role + "  •  Campus Assess", Font = new Font("Segoe UI", 9), ForeColor = Ui.Muted, AutoSize = true, Location = new Point(22, 24) });
 
             Controls.Add(content);
             Controls.Add(top);
@@ -42,12 +45,13 @@ namespace StudentAssessmentSystem
         {
             Label logo = new Label
             {
-                Text = "SAS",
-                Font = new Font("Segoe UI", 20, FontStyle.Bold),
+                Text = "CA  |  CAMPUS ASSESS",
+                Font = new Font("Segoe UI", 13, FontStyle.Bold),
                 ForeColor = Color.White,
                 Dock = DockStyle.Top,
-                Height = 60,
-                TextAlign = ContentAlignment.MiddleCenter
+                Height = 76,
+                TextAlign = ContentAlignment.MiddleLeft,
+                Padding = new Padding(20, 0, 0, 0)
             };
 
             // Menu depende sa role
@@ -93,9 +97,9 @@ namespace StudentAssessmentSystem
             }
             sidebar.Controls.Add(logo);
 
-            Button logout = Ui.Btn("Logout", Ui.Bad, 0, 0, 220);
+            Button logout = Ui.Btn("Sign out", Color.FromArgb(51, 58, 77), 0, 0, 220);
             logout.Dock = DockStyle.Bottom;
-            logout.Height = 46;
+            logout.Height = 50;
             logout.Click += (s, e) => Application.Restart();
             sidebar.Controls.Add(logout);
 
@@ -138,6 +142,7 @@ namespace StudentAssessmentSystem
 
         private void Show(UserControl view)
         {
+            view.Dock = DockStyle.Fill;
             while (content.Controls.Count > 0)
             {
                 Control old = content.Controls[0];

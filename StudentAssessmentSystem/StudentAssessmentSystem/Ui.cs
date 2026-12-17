@@ -6,19 +6,22 @@ namespace StudentAssessmentSystem
     // Helper para parehas tanan ang design sa mga forms
     public static class Ui
     {
-        public static readonly Color Primary = Color.FromArgb(37, 99, 235);
-        public static readonly Color Dark = Color.FromArgb(30, 41, 59);
-        public static readonly Color Bg = Color.FromArgb(241, 245, 249);
-        public static readonly Color Good = Color.FromArgb(22, 163, 74);
+        public static readonly Color Primary = Color.FromArgb(79, 70, 229);
+        public static readonly Color PrimaryLight = Color.FromArgb(238, 242, 255);
+        public static readonly Color Dark = Color.FromArgb(24, 31, 51);
+        public static readonly Color Bg = Color.FromArgb(246, 247, 251);
+        public static readonly Color Good = Color.FromArgb(5, 150, 105);
         public static readonly Color Warn = Color.FromArgb(217, 119, 6);
         public static readonly Color Bad = Color.FromArgb(220, 38, 38);
+        public static readonly Color Muted = Color.FromArgb(100, 116, 139);
+        public static readonly Color Line = Color.FromArgb(226, 232, 240);
 
         public static Label Title(string text)
         {
             return new Label
             {
                 Text = text,
-                Font = new Font("Segoe UI", 16, FontStyle.Bold),
+                Font = new Font("Segoe UI", 20, FontStyle.Bold),
                 ForeColor = Dark,
                 AutoSize = true,
                 Location = new Point(20, 15)
@@ -33,13 +36,13 @@ namespace StudentAssessmentSystem
                 AutoSize = true,
                 Location = new Point(x, y),
                 Font = new Font("Segoe UI", 9.5f, bold ? FontStyle.Bold : FontStyle.Regular),
-                ForeColor = Dark
+                ForeColor = bold ? Dark : Muted
             };
         }
 
         public static TextBox Txt(int x, int y, int w = 220)
         {
-            return new TextBox { Location = new Point(x, y), Width = w, Font = new Font("Segoe UI", 10) };
+            return new TextBox { Location = new Point(x, y), Width = w, Height = 30, Font = new Font("Segoe UI", 10), BorderStyle = BorderStyle.FixedSingle };
         }
 
         public static ComboBox Combo(int x, int y, int w, params string[] items)
@@ -84,25 +87,33 @@ namespace StudentAssessmentSystem
                 SelectionMode = DataGridViewSelectionMode.FullRowSelect,
                 AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
                 BackgroundColor = Color.White,
-                BorderStyle = BorderStyle.None,
+                BorderStyle = BorderStyle.FixedSingle,
                 RowHeadersVisible = false,
                 EnableHeadersVisualStyles = false
             };
             g.ColumnHeadersDefaultCellStyle.BackColor = Dark;
             g.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             g.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+            g.ColumnHeadersHeight = 38;
+            g.RowTemplate.Height = 34;
+            g.DefaultCellStyle.Font = new Font("Segoe UI", 9.5f);
+            g.DefaultCellStyle.ForeColor = Dark;
+            g.DefaultCellStyle.SelectionBackColor = PrimaryLight;
+            g.DefaultCellStyle.SelectionForeColor = Dark;
+            g.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 252);
+            g.GridColor = Line;
             foreach (string c in cols) g.Columns.Add(c, c);
             return g;
         }
 
         public static Panel Card(string title, string value, Color color, int x, int y)
         {
-            Panel p = new Panel { Location = new Point(x, y), Size = new Size(200, 85), BackColor = color };
+            Panel p = new Panel { Location = new Point(x, y), Size = new Size(200, 92), BackColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
             p.Controls.Add(new Label
             {
                 Text = value,
                 Font = new Font("Segoe UI", 22, FontStyle.Bold),
-                ForeColor = Color.White,
+                ForeColor = color,
                 AutoSize = true,
                 Location = new Point(12, 8)
             });
@@ -110,7 +121,7 @@ namespace StudentAssessmentSystem
             {
                 Text = title,
                 Font = new Font("Segoe UI", 10),
-                ForeColor = Color.White,
+                ForeColor = Muted,
                 AutoSize = true,
                 Location = new Point(14, 55)
             });
