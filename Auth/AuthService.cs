@@ -3,11 +3,7 @@ using System.Collections.Generic;
 
 namespace Student_Assessment_System_with_Item_Analysis
 {
-    /// <summary>
-    /// Backend contract for logging in.
-    /// The login form only talks to this interface, so the database version
-    /// can replace the demo one without touching any UI code.
-    /// </summary>
+  
     public interface IAuthService
     {
         /// <param name="role">"Admin", "Teacher" or "Student"</param>
@@ -15,11 +11,6 @@ namespace Student_Assessment_System_with_Item_Analysis
         bool Authenticate(string username, string password, string role);
     }
 
-    /// <summary>
-    /// TEMPORARY demo accounts so the UI can be tested without a database.
-    /// Backend: write a class (e.g. DbAuthService) that implements IAuthService,
-    /// then change the one line in AdminLogin.cs that says "new DemoAuthService()".
-    /// </summary>
     public class DemoAuthService : IAuthService
     {
         private static readonly Dictionary<string, string[]> Accounts =

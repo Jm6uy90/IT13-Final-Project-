@@ -2,11 +2,7 @@ using MySql.Data.MySqlClient;
 
 namespace Student_Assessment_System_with_Item_Analysis
 {
-    /// <summary>
-    /// Database version of IAuthService (replaces DemoAuthService).
-    /// Checks username + password + role against the users table.
-    /// Only Active users can log in.
-    /// </summary>
+   
     public class DbAuthService : IAuthService
     {
         public bool Authenticate(string username, string password, out string role)

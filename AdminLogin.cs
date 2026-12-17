@@ -62,7 +62,7 @@ namespace Student_Assessment_System_with_Item_Analysis
             catch (Exception)
             {
                 lblError.Visible = true;
-                lblError.Text = "Sign -in is temporarily unavailable. Please try again later.";
+                lblError.Text = "Sign in is temporarily unavailable. Please try again later.";
                 LoginBtn.Enabled = true;
                 return;
             }
